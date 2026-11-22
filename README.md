@@ -1,28 +1,42 @@
-# Clash of Clans Base Collector Bot
+# Clash of Clans Base Layout Bot
 
-## Overview
+A Python Discord bot that shares Clash of Clans base layouts. A separate collector script reads YouTube videos that list base layouts, pulls the layout links from each video's description, grabs a still frame of each base from the video, and stores the results for the bot to post.
 
-This project is a Python-based bot that collects Clash of Clans bases by scraping the web and posts them to a Discord channel along with a picture of the base. It provides a convenient way to share Clash of Clans bases with your community on Discord.
+## Why it is interesting
 
-## Features
+- The collector (`collector.py`) works from `videos.json`, an export of a Discord channel where YouTube base-layout videos were posted. For each video it uses the YouTube Data API (through `pafy`) to read the description, finds Town Hall 14 layout links (`link.clashofclans.com/...OpenLayout&id=TH14...`) and the `mm:ss` timestamps with regular expressions, and then uses OpenCV to read a frame from the video stream at each timestamp and save it as `images/base<n><time>.jpg`.
+- Everything it finds is appended to `base_array.json` (title, layout links, timestamps, image names), which is the bot's only data source.
+- The bot (`main.py`) answers `!base` by picking a random video from `base_array.json` and posting its title, then each layout link next to its screenshot, and answers `!hello` with a greeting. The screenshots are linked from a separate GitHub repository under an old account name, so those image links may no longer work.
 
-- **Web Scraping:** The bot uses web scraping techniques to collect Clash of Clans bases from various sources on the web.
-- **Discord Integration:** Bases are posted to a designated Discord channel, providing a centralized location for sharing and discussing strategies.
-- **Base Visualization:** Each base is accompanied by a picture for easy viewing and analysis.
+## Run it
 
-## Requirements
+The bot needs Python 3.9 (see `runtime.txt`) and discord.py 1.7.3 (see `requirements.txt`):
 
-- Python 3.x
-- Discord.py library
-- Requests library
+```bash
+pip install -r requirements.txt
+export DISCORD_TOKEN=your-discord-bot-token
+python main.py
+```
 
-## Disclaimer
+The `Procfile` runs the same command as a Heroku worker.
 
-This project is for educational purposes only. Be sure to comply with the terms of service of both Clash of Clans and Discord. The developers are not responsible for any misuse or violation of terms.
-Contributing
+The collector needs extra packages, a YouTube Data API key and an `images/` directory. It skips the first 794 videos in `videos.json` (hard-coded), and `pafy` relies on `youtube-dl`, which may no longer work with YouTube:
 
-Feel free to contribute to the project by opening issues or submitting pull requests. Your feedback and contributions are highly appreciated.
+```bash
+pip install pafy youtube-dl opencv-python
+export YOUTUBE_API_KEY=your-youtube-api-key
+mkdir -p images
+python collector.py
+```
 
-##License
+## Tech
 
-This project is licensed under the MIT License
+Python, discord.py, pafy (YouTube Data API), OpenCV.
+
+## Context
+
+Personal project, January 2022.
+
+## License
+
+MIT, see LICENSE.
