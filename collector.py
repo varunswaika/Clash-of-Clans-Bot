@@ -1,3 +1,4 @@
+import os
 import cv2
 import json
 import re
@@ -7,7 +8,7 @@ import time
 '''
 Set API key
 '''
-pafy.set_api_key("***REMOVED***")
+pafy.set_api_key(os.environ["YOUTUBE_API_KEY"])
 
 
 '''

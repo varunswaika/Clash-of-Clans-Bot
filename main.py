@@ -1,4 +1,6 @@
-token = '***REMOVED***'
+import os
+
+token = os.environ["DISCORD_TOKEN"]  # set in your shell or a .env file
 
 import discord
 import json
