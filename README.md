@@ -1,5 +1,7 @@
 # Clash of Clans Base Layout Bot
 
+> **Archived.** No longer maintained. This repository is kept as a record and is read-only.
+
 A Python Discord bot that shares Clash of Clans base layouts. A separate collector script reads YouTube videos that list base layouts, pulls the layout links from each video's description, grabs a still frame of each base from the video, and stores the results for the bot to post.
 
 ## Why it is interesting
